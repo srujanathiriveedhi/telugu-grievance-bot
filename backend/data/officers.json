@@ -1,0 +1,17 @@
+[
+  { "officer_id": "O001", "name": "రాజేష్ కుమార్",  "department_id": 1,  "designation": "AE - Water",       "contact": "9000000001", "active": true },
+  { "officer_id": "O002", "name": "సునీతా రెడ్డి",  "department_id": 2,  "designation": "AEE - Electricity", "contact": "9000000002", "active": true },
+  { "officer_id": "O003", "name": "వెంకట్ రావు",    "department_id": 3,  "designation": "AE - Roads",        "contact": "9000000003", "active": true },
+  { "officer_id": "O004", "name": "ప్రియా శర్మ",    "department_id": 4,  "designation": "MO - Health",       "contact": "9000000004", "active": true },
+  { "officer_id": "O005", "name": "కిరణ్ బాబు",     "department_id": 5,  "designation": "SI - Sanitation",   "contact": "9000000005", "active": true },
+  { "officer_id": "O006", "name": "లక్ష్మి దేవి",   "department_id": 6,  "designation": "DEO - Education",   "contact": "9000000006", "active": true },
+  { "officer_id": "O007", "name": "సతీష్ గౌడ్",     "department_id": 7,  "designation": "RI - Revenue",      "contact": "9000000007", "active": true },
+  { "officer_id": "O008", "name": "అనిల్ కుమార్",   "department_id": 8,  "designation": "SI - Police",       "contact": "9000000008", "active": true },
+  { "officer_id": "O009", "name": "మీరా రెడ్డి",    "department_id": 9,  "designation": "Asst Comm - Muni",  "contact": "9000000009", "active": true },
+  { "officer_id": "O010", "name": "రమేష్ నాయక్",    "department_id": 10, "designation": "AO - Agriculture",  "contact": "9000000010", "active": true },
+  { "officer_id": "O011", "name": "దీపక్ వర్మ",     "department_id": 11, "designation": "RTO - Transport",   "contact": "9000000011", "active": true },
+  { "officer_id": "O012", "name": "పద్మావతి",       "department_id": 12, "designation": "AE - Housing",      "contact": "9000000012", "active": true },
+  { "officer_id": "O013", "name": "సురేష్ బాబు",    "department_id": 13, "designation": "PO - Welfare",      "contact": "9000000013", "active": true },
+  { "officer_id": "O014", "name": "అనూష రాజు",      "department_id": 14, "designation": "CDPO - WCW",        "contact": "9000000014", "active": true },
+  { "officer_id": "O015", "name": "గోపాల్ రెడ్డి",  "department_id": 15, "designation": "EO - Environment",  "contact": "9000000015", "active": true }
+]

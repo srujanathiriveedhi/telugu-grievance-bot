@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>పౌర ఫిర్యాదు కేంద్రం</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+}
+
+.header {
+  background: #1a237e;
+  color: white;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.header-icon { font-size: 28px; }
+.header h1 { font-size: 18px; font-weight: 600; }
+.header p  { font-size: 12px; opacity: 0.7; margin-top: 1px; }
+.online-dot {
+  margin-left: auto;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #4caf50;
+  box-shadow: 0 0 6px #4caf50;
+  animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+.panel {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.panel-title {
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-panel { height: 580px; }
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f8f9fa;
+}
+.messages::-webkit-scrollbar { width: 4px; }
+.messages::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+
+.msg { display: flex; gap: 8px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+.msg.bot  { align-items: flex-start; }
+.msg.user { flex-direction: row-reverse; }
+
+.avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.avatar.bot  { background: #1a237e; }
+.avatar.user { background: #ff6f00; }
+
+.bubble {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.msg.bot .bubble {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-top-left-radius: 3px;
+  color: #333;
+}
+.msg.user .bubble {
+  background: #1a237e;
+  color: white;
+  border-top-right-radius: 3px;
+  font-family: 'Noto Sans Telugu', sans-serif;
+}
+
+.result-card {
+  background: #f1f8e9;
+  border: 1px solid #aed581;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.result-card .row {
+  display: flex; gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid #dcedc8;
+}
+.result-card .row:last-child { border-bottom: none; }
+.result-card .label { color: #558b2f; font-weight: 600; min-width: 100px; font-size: 12px; }
+.result-card .val   { color: #2e7d32; font-family: 'Noto Sans Telugu', 'Inter', sans-serif; }
+
+.escalated-card {
+  background: #fff3e0;
+  border: 1px solid #ffb74d;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #e65100;
+}
+
+.ticket-id-tag {
+  display: inline-block;
+  background: #e8eaf6;
+  color: #3949ab;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 6px;
+  font-family: monospace;
+}
+
+.typing-bubble {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  border-top-left-radius: 3px;
+  padding: 10px 14px;
+  display: flex; gap: 4px; align-items: center;
+}
+.dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #999;
+  animation: bounce 1.2s infinite;
+}
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce { 0%,80%,100%{transform:translateY(0)} 40%{transform:translateY(-5px)} }
+
+.input-area {
+  padding: 12px;
+  border-top: 1px solid #e9ecef;
+  background: white;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+textarea {
+  flex: 1;
+  border: 1.5px solid #ddd;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-family: 'Noto Sans Telugu', 'Inter', sans-serif;
+  font-size: 14px;
+  resize: none;
+  outline: none;
+  max-height: 100px;
+  line-height: 1.5;
+  transition: border-color 0.2s;
+}
+textarea:focus { border-color: #1a237e; }
+textarea::placeholder { color: #aaa; font-family: 'Noto Sans Telugu', sans-serif; }
+
+.send-btn {
+  width: 42px; height: 42px;
+  background: #1a237e;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, transform 0.1s;
+  flex-shrink: 0;
+}
+.send-btn:hover   { background: #283593; }
+.send-btn:active  { transform: scale(0.95); }
+.send-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+.examples {
+  padding: 8px 12px;
+  border-top: 1px solid #f0f0f0;
+  background: #fafafa;
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.ex-label { font-size: 11px; color: #999; width: 100%; }
+.ex-btn {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-family: 'Noto Sans Telugu', sans-serif;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.ex-btn:hover { border-color: #1a237e; color: #1a237e; background: #e8eaf6; }
+
+.tickets-panel { height: 580px; }
+
+.tickets-toolbar {
+  padding: 10px 16px;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fafafa;
+}
+.refresh-btn {
+  background: #e8eaf6;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: #3949ab;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.refresh-btn:hover { background: #c5cae9; }
+.tickets-count { font-size: 12px; color: #888; }
+
+.tickets-body { flex: 1; overflow-y: auto; }
+.tickets-body::-webkit-scrollbar { width: 4px; }
+.tickets-body::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th {
+  background: #e8eaf6;
+  color: #3949ab;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 10px 12px;
+  text-align: left;
+  position: sticky; top: 0;
+  border-bottom: 2px solid #c5cae9;
+}
+tbody tr {
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+tbody tr:hover { background: #f5f5f5; }
+tbody td { padding: 10px 12px; color: #444; vertical-align: middle; }
+tbody td:first-child { font-family: monospace; font-size: 11px; color: #999; }
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.status-open      { background: #e8f5e9; color: #2e7d32; }
+.status-escalated { background: #fff3e0; color: #e65100; }
+.telugu-text { font-family: 'Noto Sans Telugu', sans-serif; font-size: 12px; }
+
+.no-tickets {
+  padding: 40px;
+  text-align: center;
+  color: #bbb;
+  font-size: 14px;
+}
+.no-tickets .icon { font-size: 36px; display: block; margin-bottom: 8px; }
+
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: white;
+  border-radius: 12px;
+  width: 500px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: popIn 0.25s ease;
+}
+@keyframes popIn { from{transform:scale(0.9);opacity:0} to{transform:scale(1);opacity:1} }
+.modal h3 { font-size: 16px; color: #1a237e; margin-bottom: 16px; }
+.modal-row {
+  display: flex; gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 13px;
+}
+.modal-row:last-child { border-bottom: none; }
+.modal-label { font-weight: 600; color: #888; min-width: 120px; font-size: 12px; }
+.modal-val   { color: #333; font-family: 'Noto Sans Telugu', 'Inter', sans-serif; }
+.modal-close {
+  display: block; width: 100%;
+  margin-top: 16px;
+  background: #1a237e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .layout { grid-template-columns: 1fr; }
+  .chat-panel, .tickets-panel { height: 500px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-icon">🏛️</div>
+  <div>
+    <h1>పౌర ఫిర్యాదు కేంద్రం</h1>
+    <p>Citizen Grievance Center · Telugu Agentic Bot</p>
+  </div>
+  <div class="online-dot"></div>
+</div>
+
+<div class="layout">
+
+  <!-- LEFT: Chat -->
+  <div class="panel chat-panel">
+    <div class="panel-title">
+      💬 మీ ఫిర్యాదు చెప్పండి
+      <span style="font-weight:400;color:#888;font-size:12px;margin-left:auto">Type your grievance in Telugu</span>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="msg bot">
+        <div class="avatar bot">🏛️</div>
+        <div class="bubble">
+          నమస్కారం! మీ సమస్యను తెలుగులో చెప్పండి.<br>
+          <small style="color:#888;font-size:12px">Hello! Please describe your problem in Telugu.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="examples">
+      <div class="ex-label">Quick examples:</div>
+      <button class="ex-btn" onclick="fillExample(this)">నీళ్ళు రావడం లేదు</button>
+      <button class="ex-btn" onclick="fillExample(this)">కరెంటు పోయింది</button>
+      <button class="ex-btn" onclick="fillExample(this)">రోడ్డులో గుంత ఉంది</button>
+      <button class="ex-btn" onclick="fillExample(this)">చెత్త తీయడం లేదు</button>
+    </div>
+
+    <div class="input-area">
+      <textarea
+        id="inputText"
+        rows="1"
+        placeholder="మీ సమస్య ఇక్కడ టైప్ చేయండి..."
+        oninput="autoResize(this)"
+        onkeydown="handleKey(event)"
+      ></textarea>
+      <button class="send-btn" id="sendBtn" onclick="submitGrievance()">➤</button>
+    </div>
+  </div>
+
+  <!-- RIGHT: Tickets -->
+  <div class="panel tickets-panel">
+    <div class="panel-title">
+      🎫 అన్ని టికెట్లు
+      <span style="font-weight:400;color:#888;font-size:12px;margin-left:auto">All submitted tickets</span>
+    </div>
+
+    <div class="tickets-toolbar">
+      <span class="tickets-count" id="ticketsCount">Loading...</span>
+      <button class="refresh-btn" onclick="loadTickets()">↻ Refresh</button>
+    </div>
+
+    <div class="tickets-body">
+      <table>
+        <thead>
+          <tr>
+            <th>Ticket ID</th>
+            <th>Grievance</th>
+            <th>Department</th>
+            <th>Officer</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="ticketsBody">
+          <tr><td colspan="5">
+            <div class="no-tickets">
+              <span class="icon">📋</span>Loading tickets...
+            </div>
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <h3>🎫 Ticket Details</h3>
+    <div id="modalContent"></div>
+    <button class="modal-close" onclick="closeModalDirect()">Close</button>
+  </div>
+</div>
+
+<script>
+const API = 'http://127.0.0.1:8001';
+let currentSessionId      = null;
+let awaitingClarification = false;
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    submitGrievance();
+  }
+}
+
+function fillExample(btn) {
+  document.getElementById('inputText').value = btn.textContent;
+}
+
+function addMessage(role, html) {
+  const messages = document.getElementById('messages');
+  const div      = document.createElement('div');
+  div.className  = `msg ${role}`;
+
+  const avatar      = document.createElement('div');
+  avatar.className  = `avatar ${role}`;
+  avatar.textContent = role === 'bot' ? '🏛️' : '👤';
+
+  const bubble     = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.innerHTML = html;
+
+  div.appendChild(avatar);
+  div.appendChild(bubble);
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function showTyping() {
+  const messages = document.getElementById('messages');
+  const div      = document.createElement('div');
+  div.className  = 'msg bot';
+  div.id         = 'typing';
+
+  const avatar      = document.createElement('div');
+  avatar.className  = 'avatar bot';
+  avatar.textContent = '🏛️';
+
+  const bubble     = document.createElement('div');
+  bubble.className = 'typing-bubble';
+  bubble.innerHTML = '<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
+
+  div.appendChild(avatar);
+  div.appendChild(bubble);
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing');
+  if (t) t.remove();
+}
+
+async function submitGrievance() {
+  const input = document.getElementById('inputText');
+  const text  = input.value.trim();
+  if (!text) return;
+
+  const btn    = document.getElementById('sendBtn');
+  btn.disabled = true;
+  input.value  = '';
+  input.style.height = 'auto';
+
+  addMessage('user', text);
+  showTyping();
+
+  try {
+    let url  = `${API}/submit`;
+    let body = { grievance_text: text };
+
+    if (awaitingClarification && currentSessionId) {
+      url  = `${API}/clarify`;
+      body = {
+        session_id:     currentSessionId,
+        grievance_text: window._pendingGrievance || text,
+        clarification:  text
+      };
+      awaitingClarification = false;
+    }
+
+    const res  = await fetch(url, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify(body)
+    });
+    const data = await res.json();
+    removeTyping();
+    handleResponse(data, text);
+
+  } catch (err) {
+    removeTyping();
+    addMessage('bot', `<span style="color:#c62828">⚠️ Server error. Is the backend running at port 8000?</span>`);
+  }
+
+  btn.disabled = false;
+  loadTickets();
+}
+
+function handleResponse(data, originalText) {
+  if (data.status === 'success') {
+    const shortId = data.ticket_id.split('-')[0].toUpperCase();
+    addMessage('bot', `
+      ✅ మీ ఫిర్యాదు నమోదు చేయబడింది!
+      <div class="result-card">
+        <div class="row"><span class="label">Department</span><span class="val">${data.department}</span></div>
+        <div class="row"><span class="label">Officer</span><span class="val">${data.officer_name}</span></div>
+        <div class="row"><span class="label">Designation</span><span class="val">${data.designation}</span></div>
+        <div class="row"><span class="label">Contact</span><span class="val">${data.officer_contact}</span></div>
+      </div>
+      <div class="ticket-id-tag">Ticket: ${shortId}</div>
+    `);
+    currentSessionId = null;
+
+  } else if (data.status === 'clarification_needed') {
+    currentSessionId         = data.session_id;
+    awaitingClarification    = true;
+    window._pendingGrievance = originalText;
+    addMessage('bot', `
+      🤔 మరింత సమాచారం అవసరం:<br><br>
+      <strong style="font-family:'Noto Sans Telugu',sans-serif">${data.question}</strong><br><br>
+      <small style="color:#888">Please type your answer below and press Enter</small>
+    `);
+
+  } else if (data.status === 'escalated') {
+    addMessage('bot', `
+      <div class="escalated-card">
+        ⚠️ <strong>Escalated to Human Review</strong><br><br>
+        ${data.message}<br>
+        <small>Session: ${(data.session_id || '').split('-')[0].toUpperCase()}</small>
+      </div>
+    `);
+  }
+}
+
+async function loadTickets() {
+  const tbody = document.getElementById('ticketsBody');
+  const count = document.getElementById('ticketsCount');
+
+  try {
+    const res  = await fetch(`${API}/tickets`);
+    const data = await res.json();
+
+    count.textContent = `${data.length} ticket${data.length !== 1 ? 's' : ''}`;
+
+    if (!data.length) {
+      tbody.innerHTML = `<tr><td colspan="5"><div class="no-tickets"><span class="icon">📋</span>No tickets yet</div></td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = data.map(t => {
+      const shortId   = t.ticket_id.split('-')[0].toUpperCase();
+      const grievance = (t.grievance_text || '').substring(0, 28) + (t.grievance_text?.length > 28 ? '…' : '');
+      const statusCls = t.status === 'open' ? 'status-open' : 'status-escalated';
+      const statusLbl = t.status === 'open' ? '✓ Open' : '⚠ Escalated';
+
+      return `<tr onclick="showTicket('${t.ticket_id}')">
+        <td>${shortId}</td>
+        <td class="telugu-text">${grievance}</td>
+        <td>${t.department || '-'}</td>
+        <td class="telugu-text">${t.officer_name || '-'}</td>
+        <td><span class="status-badge ${statusCls}">${statusLbl}</span></td>
+      </tr>`;
+    }).join('');
+
+  } catch (err) {
+    count.textContent = 'Error';
+    tbody.innerHTML = `<tr><td colspan="5"><div class="no-tickets"><span class="icon">⚠️</span>Could not load. Is backend running?</div></td></tr>`;
+  }
+}
+
+async function showTicket(ticketId) {
+  try {
+    const res = await fetch(`${API}/tickets/${ticketId}`);
+    const t   = await res.json();
+    const shortId = t.ticket_id.split('-')[0].toUpperCase();
+
+    document.getElementById('modalContent').innerHTML = `
+      <div class="modal-row"><span class="modal-label">Ticket ID</span><span class="modal-val" style="font-family:monospace">${shortId}</span></div>
+      <div class="modal-row"><span class="modal-label">Grievance</span><span class="modal-val telugu-text">${t.grievance_text}</span></div>
+      <div class="modal-row"><span class="modal-label">Department</span><span class="modal-val">${t.department || '-'}</span></div>
+      <div class="modal-row"><span class="modal-label">Officer</span><span class="modal-val telugu-text">${t.officer_name || '-'}</span></div>
+      <div class="modal-row"><span class="modal-label">Designation</span><span class="modal-val">${t.designation || '-'}</span></div>
+      <div class="modal-row"><span class="modal-label">Contact</span><span class="modal-val">${t.officer_contact || '-'}</span></div>
+      <div class="modal-row"><span class="modal-label">Status</span><span class="modal-val">${t.status}</span></div>
+      <div class="modal-row"><span class="modal-label">Created</span><span class="modal-val">${t.created_at || '-'}</span></div>
+    `;
+    document.getElementById('modalOverlay').classList.add('open');
+  } catch(e) {
+    alert('Could not load ticket details');
+  }
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+// Load tickets on start, refresh every 15 seconds
+loadTickets();
+setInterval(loadTickets, 15000);
+</script>
+</body>
+</html>

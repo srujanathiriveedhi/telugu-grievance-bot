@@ -1,0 +1,17 @@
+[
+  { "id": 1,  "name": "Water Supply",          "telugu": "నీటి సరఫరా" },
+  { "id": 2,  "name": "Electricity",           "telugu": "విద్యుత్" },
+  { "id": 3,  "name": "Roads",                 "telugu": "రోడ్లు" },
+  { "id": 4,  "name": "Health",                "telugu": "ఆరోగ్యం" },
+  { "id": 5,  "name": "Sanitation",            "telugu": "పారిశుద్ధ్యం" },
+  { "id": 6,  "name": "Education",             "telugu": "విద్య" },
+  { "id": 7,  "name": "Revenue",               "telugu": "రెవెన్యూ" },
+  { "id": 8,  "name": "Police",                "telugu": "పోలీసు" },
+  { "id": 9,  "name": "Municipal",             "telugu": "పురపాలక" },
+  { "id": 10, "name": "Agriculture",           "telugu": "వ్యవసాయం" },
+  { "id": 11, "name": "Transport",             "telugu": "రవాణా" },
+  { "id": 12, "name": "Housing",               "telugu": "గృహనిర్మాణం" },
+  { "id": 13, "name": "Social Welfare",        "telugu": "సామాజిక సంక్షేమం" },
+  { "id": 14, "name": "Women & Child Welfare", "telugu": "మహిళా శిశు సంక్షేమం" },
+  { "id": 15, "name": "Environment",           "telugu": "పర్యావరణం" }
+]

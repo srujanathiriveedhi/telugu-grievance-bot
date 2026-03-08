@@ -1,0 +1,15 @@
+name: grievance-bot
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - fastapi
+      - uvicorn
+      - mistralai
+      - sqlalchemy
+      - aiosqlite
+      - python-dotenv
+      - pydantic
